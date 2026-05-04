@@ -1,0 +1,41 @@
+Model,Strategy,Status,Reason
+Ridge,Recursive,Run,
+Ridge,Direct,Run,
+Ridge,MIMO,Run,
+Ridge,DirRec,Run,
+Ridge,DIRMO-s2,Run,
+Ridge,DIRMO-s3,Run,
+Ridge,Rolling-Recursive,Run,
+Ridge,Rolling-Direct,Run,
+Ridge,Rolling-MIMO,Run,
+Ridge,Rec+Dir Ensemble,Run,
+RandomForest,Recursive,Run,
+RandomForest,Direct,Run,
+RandomForest,MIMO,Run,
+RandomForest,DirRec,Run,
+RandomForest,DIRMO-s2,Run,
+RandomForest,DIRMO-s3,Run,
+RandomForest,Rolling-Recursive,Skip,Rolling re-estimation requires refitting at every test origin. With 100 RF trees per fit this is computationally prohibitive.
+RandomForest,Rolling-Direct,Skip,Same reason as Rolling-Recursive for RandomForest.
+RandomForest,Rolling-MIMO,Skip,Same reason as Rolling-Recursive for RandomForest.
+RandomForest,Rec+Dir Ensemble,Run,
+ETS,Recursive,Run,
+ETS,Direct,Skip,"ETS has no h-step training objective; parameters always minimise 1-step SSE, so a Direct ETS model is undefined."
+ETS,MIMO,Skip,ETS is a scalar state-space model and cannot serve as a multi-output model without fundamental restructuring.
+ETS,DirRec,Skip,DirRec requires a supervised learner with explicit lag features as inputs. ETS has no such interface.
+ETS,DIRMO-s2,Skip,DIRMO requires multi-output block predictions. ETS is scalar.
+ETS,DIRMO-s3,Skip,DIRMO requires multi-output block predictions. ETS is scalar.
+ETS,Rolling-Recursive,Skip,"Rolling re-estimation is redundant for ETS: its state equations already propagate the smoothed level/trend forward as new data arrives, achieving the same effect without explicit retraining."
+ETS,Rolling-Direct,Skip,ETS does not support Direct strategy (see Direct entry above).
+ETS,Rolling-MIMO,Skip,ETS does not support MIMO strategy (see MIMO entry above).
+ETS,Rec+Dir Ensemble,Skip,"Ensemble averages Recursive and Direct; ETS has no Direct forecast, so the ensemble is undefined."
+LSTM,Recursive,Run,
+LSTM,Direct,Run,
+LSTM,MIMO,Run,
+LSTM,DirRec,Skip,DirRec requires variable-dimension input (lags + k-1 prior predictions at step k). This conflicts with the LSTM's fixed sequence-length architecture used in this study.
+LSTM,DIRMO-s2,Run,
+LSTM,DIRMO-s3,Run,
+LSTM,Rolling-Recursive,Skip,Rolling re-estimation requires refitting at every test origin. With 30 LSTM epochs per fit this is computationally prohibitive on CPU.
+LSTM,Rolling-Direct,Skip,Same reason as Rolling-Recursive for LSTM.
+LSTM,Rolling-MIMO,Skip,Same reason as Rolling-Recursive for LSTM.
+LSTM,Rec+Dir Ensemble,Run,

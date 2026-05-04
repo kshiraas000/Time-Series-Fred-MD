@@ -1,0 +1,5 @@
+Model,Strategy,Mean_RMSE
+ETS,Recursive,0.9692000168098591
+LSTM,Recursive,0.7412026829689118
+RandomForest,Recursive,0.748309339905558
+Ridge,Recursive,0.7241835062117004

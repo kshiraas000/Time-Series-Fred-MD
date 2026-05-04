@@ -1,0 +1,5 @@
+Horizon,Model,Strategy,MAE,RMSE,SMAPE
+1,LSTM,Direct,0.3145,0.5905,104.7482
+3,LSTM,Recursive,0.4154,0.7263,118.8423
+6,Ridge,Recursive,0.4904,0.7579,128.8336
+12,Ridge,Recursive,0.5634,0.8157,131.131
